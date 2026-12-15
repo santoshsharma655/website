@@ -35,7 +35,15 @@
   <meta name="twitter:description" content="Web Developer, Graphics Designer, Vlogger, and Editor from Doti, Nepal. Exploring technology, creative design, and local storytelling.">
   <meta name="twitter:image" content="https://santoshsharma1.com.np/assets/images/santosh-sharma.webp">
   <meta name="twitter:image:alt" content="Santosh Sharma - Professional Digital Profile">
-
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js')
+        .then((reg) => console.log('SW registered:', reg.scope))
+        .catch((err) => console.error('SW registration failed:', err));
+    });
+  }
+</script>
   <link rel="canonical" href="https://santoshsharma1.com.np/">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="preconnect" href="https://www.gstatic.com">
