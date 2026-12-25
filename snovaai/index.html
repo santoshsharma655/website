@@ -175,7 +175,7 @@
     </nav>
   </header>
 
-  <main>
+<main>
     
 
 <section class="snova-main-container">
@@ -240,7 +240,7 @@
 
                 </button>
             </div>
-            <p class="snova-disclaimer">Snova AI can make mistakes. Verify important information.</p>
+            <p class="snova-disclaimer">Snova AI can make mistakes. Verify important information. <button type="button" class="sb1116-trigger-btn" data-sb1116-tool="Snova AI Chatbot">Report an Issue</button></p>
         </div>
     </div>
 	<div class="daily-update-container" id="pc-update-section">
@@ -305,6 +305,9 @@
                 </div>
             </div>
         </div>
+        <div class="sb1116-tool-footer">
+            <button type="button" class="sb1116-trigger-btn" data-sb1116-tool="AI Language Converter">Report Translation Issue</button>
+        </div>
     </div>
 </section>
 
@@ -325,6 +328,7 @@
     <button class="qr-open-btn" onclick="toggleQRForm()" aria-expanded="false">
       AI QR Generator
     </button>
+    <button type="button" class="sb1116-trigger-btn sb1116-spaced-btn" data-sb1116-tool="AI QR Generator">Report an Issue</button>
 
     <div class="qr-form-container" id="qrFormContainer">
       <div class="qr-box">
@@ -378,6 +382,7 @@
             </p>
         </div>
         <button id="sn-trigger-open" class="sn-main-btn">Sign Generator</button>
+        <button type="button" class="sb1116-trigger-btn sb1116-spaced-btn" data-sb1116-tool="Sign Generator">Report an Issue</button>
     </div>
 
     <div id="sn-panel-container" class="sn-hidden-panel">
@@ -432,11 +437,255 @@
     </div>
   </div>
 </footer>
+
+<div id="sb1116ReportModal" class="sb1116-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sb1116ModalTitle" hidden>
+  <div class="sb1116-modal-box">
+    <div class="sb1116-modal-head">
+      <h3 id="sb1116ModalTitle">Report an AI / Tool Issue</h3>
+      <button type="button" id="sb1116CloseBtn" class="sb1116-close-btn" aria-label="Close modal">&times;</button>
+    </div>
+    <form id="sb1116ReportForm" class="sb1116-modal-form">
+      <label class="sb1116-label" for="sb1116ToolInput">Affected Feature</label>
+      <input type="text" id="sb1116ToolInput" name="tool_feature" class="sb1116-input" readonly>
+
+      <label class="sb1116-label" for="sb1116ReasonSelect">Reason</label>
+      <select id="sb1116ReasonSelect" name="reason" class="sb1116-input" required>
+        <option value="Inappropriate or harmful content">Inappropriate or harmful content</option>
+        <option value="Incorrect or misleading output">Incorrect or misleading output</option>
+        <option value="Translation / generation error">Translation / generation error</option>
+        <option value="Other issue">Other issue</option>
+      </select>
+
+      <label class="sb1116-label" for="sb1116PromptInput">Input / Prompt or Output Sample (optional)</label>
+      <textarea id="sb1116PromptInput" name="sample_content" rows="2" class="sb1116-textarea" placeholder="Paste the prompt or output that caused the issue..."></textarea>
+
+      <label class="sb1116-label" for="sb1116DetailsInput">Details</label>
+      <textarea id="sb1116DetailsInput" name="details" rows="3" class="sb1116-textarea" required placeholder="Describe what happened..."></textarea>
+
+      <div class="sb1116-actions">
+        <button type="button" id="sb1116CancelBtn" class="sb1116-btn-secondary">Cancel</button>
+        <button type="submit" id="sb1116SubmitBtn" class="sb1116-btn-primary">Submit Report</button>
+      </div>
+      <p id="sb1116StatusMsg" class="sb1116-status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<style>
+  .sb1116-trigger-btn {
+    background: transparent;
+    border: 1px solid #2563eb;
+    color: #2563eb;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .sb1116-trigger-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .sb1116-tool-footer {
+    margin-top: 12px;
+    text-align: right;
+  }
+  .sb1116-spaced-btn {
+    margin-left: 8px;
+    margin-top: 8px;
+  }
+  .sb1116-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    padding: 16px;
+  }
+  .sb1116-modal-backdrop[hidden] {
+    display: none;
+  }
+  .sb1116-modal-box {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    font-family: 'Poppins', Arial, sans-serif;
+  }
+  .sb1116-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .sb1116-modal-head h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+  .sb1116-close-btn {
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #334155;
+  }
+  .sb1116-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sb1116-label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .sb1116-input,
+  .sb1116-textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 9px 11px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  .sb1116-input[readonly] {
+    background: #f1f5f9;
+  }
+  .sb1116-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .sb1116-btn-secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .sb1116-btn-primary {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .sb1116-status {
+    margin: 4px 0 0;
+    font-size: 13px;
+    min-height: 18px;
+  }
+</style>
+
+<script>
+  (function () {
+    const SB1116_ACCESS_KEY = "557a2a9a-201e-4e69-ab22-765dd7a2fcde";
+    const SB1116_ENDPOINT = "https://api.web3forms.com/submit";
+
+    const modal = document.getElementById("sb1116ReportModal");
+    const form = document.getElementById("sb1116ReportForm");
+    const toolInput = document.getElementById("sb1116ToolInput");
+    const reasonSelect = document.getElementById("sb1116ReasonSelect");
+    const promptInput = document.getElementById("sb1116PromptInput");
+    const detailsInput = document.getElementById("sb1116DetailsInput");
+    const closeBtn = document.getElementById("sb1116CloseBtn");
+    const cancelBtn = document.getElementById("sb1116CancelBtn");
+    const submitBtn = document.getElementById("sb1116SubmitBtn");
+    const statusMsg = document.getElementById("sb1116StatusMsg");
+
+    function openSb1116Modal(toolName) {
+      if (!modal) return;
+      toolInput.value = toolName || "Snova AI";
+      statusMsg.textContent = "";
+      statusMsg.style.color = "#0f172a";
+      modal.hidden = false;
+      reasonSelect.focus();
+    }
+
+    function closeSb1116Modal() {
+      if (!modal) return;
+      modal.hidden = true;
+    }
+
+    document.querySelectorAll(".sb1116-trigger-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openSb1116Modal(btn.getAttribute("data-sb1116-tool"));
+      });
+    });
+
+    closeBtn.addEventListener("click", closeSb1116Modal);
+    cancelBtn.addEventListener("click", closeSb1116Modal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeSb1116Modal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.hidden) closeSb1116Modal();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusMsg.style.color = "#2563eb";
+      statusMsg.textContent = "Submitting report...";
+
+      const payload = {
+        access_key: SB1116_ACCESS_KEY,
+        subject: "Microsoft Store 11.16 Issue Report - " + toolInput.value,
+        from_name: "Snova AI Issue Reporter",
+        product_id: "9N8NTP8SH0QK",
+        page_url: window.location.href,
+        tool_feature: toolInput.value,
+        reason: reasonSelect.value,
+        sample_content: promptInput.value.trim(),
+        details: detailsInput.value.trim(),
+        reported_at: new Date().toISOString()
+      };
+
+      try {
+        const res = await fetch(SB1116_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          statusMsg.style.color = "#15803d";
+          statusMsg.textContent = "Thank you! Your report has been submitted.";
+          form.reset();
+          toolInput.value = payload.tool_feature;
+          setTimeout(closeSb1116Modal, 1300);
+        } else {
+          statusMsg.style.color = "#b91c1c";
+          statusMsg.textContent = data.message || "Could not submit report. Please try again.";
+        }
+      } catch (err) {
+        statusMsg.style.color = "#b91c1c";
+        statusMsg.textContent = "Network error while submitting report.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  })();
+</script>
   	
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-</body> 
+</body>
+
 </html>
