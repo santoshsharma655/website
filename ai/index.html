@@ -1338,26 +1338,26 @@
         const result = await res.json();
 
         if (result.status === "found") {
-          const d = result.data || {};
-          const pdf = String(d.pdfLink || "").trim();
+          const data = result.data || {};
+          const pdf = String(data.pdfLink || "").trim();
           verificationResult.innerHTML = `
             <div class="result success">
               <div class="status-pill">✓ VERIFIED PARTICIPANT</div>
               <h3>Certificate Verification Successful</h3>
               <div class="id-box">
                 <small>PARTICIPANT / CERTIFICATE ID</small>
-                <div class="id-value">${escapeHTML(d.id || id)}</div>
+                <div class="id-value">${escapeHTML(data.id || id)}</div>
               </div>
               <div class="details-grid">
-                <div class="detail-item"><small>Full Name</small><strong>${escapeHTML(d.name || "N/A")}</strong></div>
-                <div class="detail-item"><small>College / Campus</small><strong>${escapeHTML(d.college || "N/A")}</strong></div>
-                <div class="detail-item"><small>Academic Level</small><strong>${escapeHTML(d.level || "N/A")}</strong></div>
-                <div class="detail-item"><small>Program</small><strong>${escapeHTML(d.program || "N/A")}</strong></div>
-                <div class="detail-item"><small>Faculty</small><strong>${escapeHTML(d.faculty || "N/A")}</strong></div>
-                <div class="detail-item"><small>Status</small><strong>${escapeHTML(d.certStatus || "N/A")}</strong></div>
+                <div class="detail-item"><small>Full Name</small><strong>${escapeHTML(data.name)}</strong></div>
+                <div class="detail-item"><small>College / Campus</small><strong>${escapeHTML(data.college)}</strong></div>
+                <div class="detail-item"><small>Academic Level</small><strong>${escapeHTML(data.level)}</strong></div>
+                <div class="detail-item"><small>Program</small><strong>${escapeHTML(data.program)}</strong></div>
+                <div class="detail-item"><small>Faculty</small><strong>${escapeHTML(data.faculty)}</strong></div>
+                <div class="detail-item"><small>Status</small><strong>${escapeHTML(data.certStatus)}</strong></div>
               </div>
               ${pdf
-                ? `<a class="cert-btn" href="${escapeHTML(pdf)}" target="_blank" rel="noopener noreferrer">↓ View / Download Certificate PDF</a>`
+                ? `<a class="cert-btn" href="${escapeHTML(data.pdfLink)}" target="_blank" rel="noopener noreferrer">↓ View / Download Certificate PDF</a>`
                 : `<div class="notice">ⓘ Your certificate PDF will be available after course completion.</div>`
               }
             </div>`;
@@ -1378,10 +1378,6 @@
       }
     }
 
-    verificationForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      verifyCertificate(certificateId.value);
-    });
 
     /* INIT & AUTO QR VERIFY */
     document.addEventListener("DOMContentLoaded", () => {
